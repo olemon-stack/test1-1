@@ -115,6 +115,24 @@
             border-color: rgba(200, 30, 43, 0.35);
         }
 
+        /* CSS จัดการรูปภาพสินค้า (Product Cards) ให้แสดงผลเต็มใบ ไม่ตัดขอบ ไม่บิดเบี้ยว และอยู่กึ่งกลางกรอบ */
+        .product-card-img-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            overflow: hidden;
+        }
+        .product-card-img {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+        }
+
         /* เอฟเฟกต์แสงเงาตามเมาส์บน Hero */
         .hero-spotlight {
             background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(200, 30, 43, 0.06), transparent 45%);
@@ -330,11 +348,11 @@
                     <div class="flex flex-wrap justify-center gap-3.5 sm:gap-4">
                         
                         <!-- ตัวแทนจำหน่ายช่องที่ 1 (logo1.png / คลิกแสดง Festo1.png) -->
-                        <button type="button" onclick="openLogoModal('Festo1.png', 'Festo', 'บริษัท เฟสโต้ จำกัด', '(Festo Company Limited)', 'อุปกรณ์นิวแมติกส์และระบบอัตโนมัติ')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
+                        <button type="button" onclick="openLogoModal('Festo1.png', 'Festo', '', '', 'อุปกรณ์นิวแมติกส์และระบบอัตโนมัติ')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
                             <div class="w-full h-24 sm:h-28 rounded-lg bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden relative transition-all shrink-0">
                                 <img 
                                     src="logo1.png" 
-                                    alt="โลโก้ Festo - บริษัท เฟสโต้ จำกัด" 
+                                    alt="โลโก้ Festo" 
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-2.5 group-hover:scale-105 transition-transform duration-300"
                                 >
@@ -344,31 +362,23 @@
                                 </div>
                             </div>
                             <div class="pt-3 mt-3 border-t border-slate-200/80 text-center w-full flex-grow flex flex-col justify-between">
-                                <div class="min-h-[2rem] flex items-center justify-center px-0.5">
+                                <div class="min-h-[2.25rem] flex items-center justify-center px-0.5">
                                     <span class="font-display font-bold text-sm sm:text-[15px] text-brand-red leading-snug">
                                         Festo
                                     </span>
                                 </div>
-                                <div class="min-h-[4.25rem] flex flex-col items-center justify-center px-0.5 my-1.5">
-                                    <p class="font-display font-semibold text-xs sm:text-[13px] text-slate-800 group-hover:text-brand-red transition-colors leading-snug">
-                                        บริษัท เฟสโต้ จำกัด
-                                    </p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 leading-snug mt-1">
-                                        (Festo Company Limited)
-                                    </p>
-                                </div>
-                                <div class="w-full min-h-[3rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-1.5 border border-slate-200/80 leading-snug mt-1.5">
+                                <div class="w-full min-h-[3.25rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-2 border border-slate-200/80 leading-snug mt-2">
                                     อุปกรณ์นิวแมติกส์และระบบอัตโนมัติ
                                 </div>
                             </div>
                         </button>
 
                         <!-- ตัวแทนจำหน่ายช่องที่ 2 (logo2.png / คลิกแสดง KANA1.png) -->
-                        <button type="button" onclick="openLogoModal('KANA1.png', 'KANA', 'บริษัท คาตายาม่า เชน (ประเทศไทย) จำกัด', '(KATAYAMA CHAIN (THAILAND) CO., LTD.)', 'โซ่ส่งกำลัง เฟืองโซ่ และอุปกรณ์ระบบส่งกำลัง')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
+                        <button type="button" onclick="openLogoModal('KANA1.png', 'KANA', '', '', 'โซ่ส่งกำลัง เฟืองโซ่ และอุปกรณ์ระบบส่งกำลัง')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
                             <div class="w-full h-24 sm:h-28 rounded-lg bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden relative transition-all shrink-0">
                                 <img 
                                     src="logo2.png" 
-                                    alt="โลโก้ KANA - บริษัท คาตายาม่า เชน (ประเทศไทย) จำกัด" 
+                                    alt="โลโก้ KANA" 
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-2.5 group-hover:scale-105 transition-transform duration-300"
                                 >
@@ -378,31 +388,23 @@
                                 </div>
                             </div>
                             <div class="pt-3 mt-3 border-t border-slate-200/80 text-center w-full flex-grow flex flex-col justify-between">
-                                <div class="min-h-[2rem] flex items-center justify-center px-0.5">
+                                <div class="min-h-[2.25rem] flex items-center justify-center px-0.5">
                                     <span class="font-display font-bold text-sm sm:text-[15px] text-brand-red leading-snug">
                                         KANA
                                     </span>
                                 </div>
-                                <div class="min-h-[4.25rem] flex flex-col items-center justify-center px-0.5 my-1.5">
-                                    <p class="font-display font-semibold text-xs sm:text-[13px] text-slate-800 group-hover:text-brand-red transition-colors leading-snug">
-                                        บริษัท คาตายาม่า เชน (ประเทศไทย) จำกัด
-                                    </p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 leading-snug mt-1">
-                                        (KATAYAMA CHAIN (THAILAND) CO., LTD.)
-                                    </p>
-                                </div>
-                                <div class="w-full min-h-[3rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-1.5 border border-slate-200/80 leading-snug mt-1.5">
+                                <div class="w-full min-h-[3.25rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-2 border border-slate-200/80 leading-snug mt-2">
                                     โซ่ส่งกำลัง เฟืองโซ่ และอุปกรณ์ระบบส่งกำลัง
                                 </div>
                             </div>
                         </button>
 
                         <!-- ตัวแทนจำหน่ายช่องที่ 3 (logo3.png / คลิกแสดง Bando1.png) -->
-                        <button type="button" onclick="openLogoModal('Bando1.png', 'Bando', 'บริษัท แบนโด แมนูแฟคเจอริ่ง (ประเทศไทย) จำกัด', '(BANDO MANUFACTURING (THAILAND) LTD.)', 'สายพานส่งกำลังและสายพานอุตสาหกรรม')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
+                        <button type="button" onclick="openLogoModal('Bando1.png', 'Bando', '', '', 'สายพานส่งกำลังและสายพานอุตสาหกรรม')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
                             <div class="w-full h-24 sm:h-28 rounded-lg bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden relative transition-all shrink-0">
                                 <img 
                                     src="logo3.png" 
-                                    alt="โลโก้ Bando - บริษัท แบนโด แมนูแฟคเจอริ่ง (ประเทศไทย) จำกัด" 
+                                    alt="โลโก้ Bando" 
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-2.5 group-hover:scale-105 transition-transform duration-300"
                                 >
@@ -412,31 +414,23 @@
                                 </div>
                             </div>
                             <div class="pt-3 mt-3 border-t border-slate-200/80 text-center w-full flex-grow flex flex-col justify-between">
-                                <div class="min-h-[2rem] flex items-center justify-center px-0.5">
+                                <div class="min-h-[2.25rem] flex items-center justify-center px-0.5">
                                     <span class="font-display font-bold text-sm sm:text-[15px] text-brand-red leading-snug">
                                         Bando
                                     </span>
                                 </div>
-                                <div class="min-h-[4.25rem] flex flex-col items-center justify-center px-0.5 my-1.5">
-                                    <p class="font-display font-semibold text-xs sm:text-[13px] text-slate-800 group-hover:text-brand-red transition-colors leading-snug">
-                                        บริษัท แบนโด แมนูแฟคเจอริ่ง (ประเทศไทย) จำกัด
-                                    </p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 leading-snug mt-1">
-                                        (BANDO MANUFACTURING (THAILAND) LTD.)
-                                    </p>
-                                </div>
-                                <div class="w-full min-h-[3rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-1.5 border border-slate-200/80 leading-snug mt-1.5">
+                                <div class="w-full min-h-[3.25rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-2 border border-slate-200/80 leading-snug mt-2">
                                     สายพานส่งกำลังและสายพานอุตสาหกรรม
                                 </div>
                             </div>
                         </button>
 
                         <!-- ตัวแทนจำหน่ายช่องที่ 4 (logo4.png / คลิกแสดง SWC1.png) -->
-                        <button type="button" onclick="openLogoModal('SWC1.png', 'SWC (SWC Bearings)', 'บริษัท เอสดับบลิวซี แบริ่งส์ เทคโนโลยี จำกัด', '(SWC BEARINGS TECHNOLOGY CO., LTD.)', 'ตลับลูกปืนทนความร้อนสูงและตลับลูกปืนอุตสาหกรรม')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
+                        <button type="button" onclick="openLogoModal('SWC1.png', 'SWC (SWC Bearings)', '', '', 'ตลับลูกปืนทนความร้อนสูงและตลับลูกปืนอุตสาหกรรม')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
                             <div class="w-full h-24 sm:h-28 rounded-lg bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden relative transition-all shrink-0">
                                 <img 
                                     src="logo4.png" 
-                                    alt="โลโก้ SWC - บริษัท เอสดับบลิวซี แบริ่งส์ เทคโนโลยี จำกัด" 
+                                    alt="โลโก้ SWC" 
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-2.5 group-hover:scale-105 transition-transform duration-300"
                                 >
@@ -446,31 +440,23 @@
                                 </div>
                             </div>
                             <div class="pt-3 mt-3 border-t border-slate-200/80 text-center w-full flex-grow flex flex-col justify-between">
-                                <div class="min-h-[2rem] flex items-center justify-center px-0.5">
+                                <div class="min-h-[2.25rem] flex items-center justify-center px-0.5">
                                     <span class="font-display font-bold text-sm sm:text-[15px] text-brand-red leading-snug">
                                         SWC (SWC Bearings)
                                     </span>
                                 </div>
-                                <div class="min-h-[4.25rem] flex flex-col items-center justify-center px-0.5 my-1.5">
-                                    <p class="font-display font-semibold text-xs sm:text-[13px] text-slate-800 group-hover:text-brand-red transition-colors leading-snug">
-                                        บริษัท เอสดับบลิวซี แบริ่งส์ เทคโนโลยี จำกัด
-                                    </p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 leading-snug mt-1">
-                                        (SWC BEARINGS TECHNOLOGY CO., LTD.)
-                                    </p>
-                                </div>
-                                <div class="w-full min-h-[3rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-1.5 border border-slate-200/80 leading-snug mt-1.5">
+                                <div class="w-full min-h-[3.25rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-2 border border-slate-200/80 leading-snug mt-2">
                                     ตลับลูกปืนทนความร้อนสูงและตลับลูกปืนอุตสาหกรรม
                                 </div>
                             </div>
                         </button>
 
                         <!-- ตัวแทนจำหน่ายช่องที่ 5 (logo5.png / คลิกแสดง APC1.png) -->
-                        <button type="button" onclick="openLogoModal('APC1.png', 'APC by Schneider Electric', 'บริษัท ชไนเดอร์ (ไทยแลนด์) จำกัด', '(Schneider (Thailand) Co., Ltd.)', 'เครื่องสำรองไฟ (UPS) และระบบจัดการพลังงาน')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
+                        <button type="button" onclick="openLogoModal('APC1.png', 'APC by Schneider Electric', '', '', 'เครื่องสำรองไฟ (UPS) และระบบจัดการพลังงาน')" class="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] hover-card text-center bg-slate-50/70 hover:bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
                             <div class="w-full h-24 sm:h-28 rounded-lg bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden relative transition-all shrink-0">
                                 <img 
                                     src="logo5.png" 
-                                    alt="โลโก้ APC by Schneider Electric - บริษัท ชไนเดอร์ (ไทยแลนด์) จำกัด" 
+                                    alt="โลโก้ APC by Schneider Electric" 
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-2.5 group-hover:scale-105 transition-transform duration-300"
                                 >
@@ -480,20 +466,12 @@
                                 </div>
                             </div>
                             <div class="pt-3 mt-3 border-t border-slate-200/80 text-center w-full flex-grow flex flex-col justify-between">
-                                <div class="min-h-[2rem] flex items-center justify-center px-0.5">
+                                <div class="min-h-[2.25rem] flex items-center justify-center px-0.5">
                                     <span class="font-display font-bold text-sm sm:text-[15px] text-brand-red leading-snug">
                                         APC by Schneider Electric
                                     </span>
                                 </div>
-                                <div class="min-h-[4.25rem] flex flex-col items-center justify-center px-0.5 my-1.5">
-                                    <p class="font-display font-semibold text-xs sm:text-[13px] text-slate-800 group-hover:text-brand-red transition-colors leading-snug">
-                                        บริษัท ชไนเดอร์ (ไทยแลนด์) จำกัด
-                                    </p>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 leading-snug mt-1">
-                                        (Schneider (Thailand) Co., Ltd.)
-                                    </p>
-                                </div>
-                                <div class="w-full min-h-[3rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-1.5 border border-slate-200/80 leading-snug mt-1.5">
+                                <div class="w-full min-h-[3.25rem] flex items-center justify-center text-[11px] sm:text-xs text-slate-700 font-medium bg-white rounded-lg px-2.5 py-2 border border-slate-200/80 leading-snug mt-2">
                                     เครื่องสำรองไฟ (UPS) และระบบจัดการพลังงาน
                                 </div>
                             </div>
@@ -646,12 +624,12 @@
                     <!-- สินค้า 1: ตลับลูกปืน (ไฟล์ Bearings.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="bearing" data-keywords="ตลับลูกปืน bearing ball bearing roller bearing ตลับลูกปืนอุตสาหกรรม">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
+                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Bearings.png" 
                                     alt="ตลับลูกปืนอุตสาหกรรมทุกประเภท"
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                                    class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
+                                    class="product-card-img group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
                                 <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
                                     <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
@@ -690,12 +668,12 @@
                     <!-- สินค้า 2: อุปกรณ์ลม นิวเมติก & ไฮโดรลิก (ไฟล์ Pneumatic.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="pneumatic" data-keywords="อุปกรณ์ลม นิวเมติก ไฮโดรลิก pneumatic hydraulic กระบอกลม วาล์ว">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
+                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Pneumatic.png" 
                                     alt="อุปกรณ์ลม นิวเมติก และไฮโดรลิก"
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                                    class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
+                                    class="product-card-img group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
                                 <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
                                     <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
@@ -734,12 +712,12 @@
                     <!-- สินค้า 3: มอเตอร์อุตสาหกรรม (ไฟล์ Motors.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="motor" data-keywords="มอเตอร์ motor เกียร์มอเตอร์ ไฟฟ้า อุตสาหกรรม">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
+                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Motors.png" 
                                     alt="มอเตอร์ไฟฟ้าอุตสาหกรรม"
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                                    class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
+                                    class="product-card-img group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
                                 <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
                                     <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
@@ -778,12 +756,12 @@
                     <!-- สินค้า 4: เครื่องมือวัดอุตสาหกรรม (ไฟล์ Measuring.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="instrument" data-keywords="เครื่องมือวัด measuring gauge เกจวัดแรงดัน อุณหภูมิ">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
+                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Measuring.png" 
                                     alt="เครื่องมือวัดความละเอียดสูง"
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                                    class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
+                                    class="product-card-img group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
                                 <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
                                     <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
@@ -822,12 +800,12 @@
                     <!-- สินค้า 5: อุปกรณ์ไฟฟ้าอุตสาหกรรม ELECTRIC (ไฟล์ ELECTRIC.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="instrument" data-keywords="อุปกรณ์ไฟฟ้า electric ไฟฟ้าอุตสาหกรรม เบรกเกอร์ คอนแทคเตอร์ ตู้ควบคุม สายไฟ รีเลย์">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
+                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="ELECTRIC.png" 
                                     alt="อุปกรณ์ไฟฟ้าอุตสาหกรรม ELECTRIC"
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                                    class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
+                                    class="product-card-img group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
                                 <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
                                     <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
@@ -866,12 +844,12 @@
                     <!-- บริการ 6: การก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย (ไฟล์ Construction.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="construction" data-keywords="ก่อสร้าง อาคาร ไม่ใช่ที่พักอาศัย โรงงาน โกดัง คลังสินค้า">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
+                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Construction.png" 
                                     alt="การก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย"
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                                    class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
+                                    class="product-card-img group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
                                 <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
                                     <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
