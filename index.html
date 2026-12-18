@@ -248,7 +248,7 @@
                             </h1>
 
                             <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-                                <strong class="text-slate-800 font-semibold">บริษัท พาวเวอร์ ออน อินดัสตรี จำกัด</strong> ผู้จัดจำหน่ายตลับลูกปืน ระบบนิวเมติกและไฮโดรลิก มอเตอร์อุตสาหกรรม เครื่องมือวัด เครื่องมือห้องปฏิบัติการ (Lab) รวมถึงบริการงานก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัยอย่างมืออาชีพ
+                                <strong class="text-slate-800 font-semibold">บริษัท พาวเวอร์ ออน อินดัสตรี จำกัด</strong> ผู้จัดจำหน่ายตลับลูกปืน ระบบนิวเมติกและไฮโดรลิก มอเตอร์อุตสาหกรรม เครื่องมือวัด อุปกรณ์ไฟฟ้าอุตสาหกรรม (Electric) รวมถึงบริการงานก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัยอย่างมืออาชีพ
                             </p>
 
                             <!-- ปุ่มนำทางไปยังหน้าถัดไป -->
@@ -562,13 +562,13 @@
                     <div onclick="openCategoryInProducts('instrument-construction')" class="hover-card cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 flex flex-col justify-between group">
                         <div>
                             <div class="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-brand-redLight text-slate-700 group-hover:text-brand-red flex items-center justify-center transition-colors mb-5">
-                                <i class="fa-solid fa-microscope text-xl"></i>
+                                <i class="fa-solid fa-bolt text-xl"></i>
                             </div>
                             <h3 class="font-display font-semibold text-lg text-slate-900 group-hover:text-brand-red transition-colors">
-                                เครื่องมือวัด เครื่องมือแล็ป & งานก่อสร้างฯ
+                                เครื่องมือวัด อุปกรณ์ไฟฟ้า (Electric) & งานก่อสร้างฯ
                             </h3>
                             <p class="text-slate-600 text-sm leading-relaxed mt-2.5">
-                                เครื่องมือวัดความละเอียดสูง อุปกรณ์ห้องปฏิบัติการ (Lab) รวมถึงงานก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย
+                                เครื่องมือวัดความละเอียดสูง อุปกรณ์ไฟฟ้าอุตสาหกรรม (Electric) รวมถึงงานก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย
                             </p>
                         </div>
                         <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500 group-hover:text-brand-red">
@@ -617,7 +617,7 @@
                                 มอเตอร์อุตสาหกรรม
                             </button>
                             <button onclick="filterProducts('instrument')" data-filter="instrument" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
-                                เครื่องมือวัด & เครื่องมือแล็ป
+                                เครื่องมือวัด & อุปกรณ์ไฟฟ้า (Electric)
                             </button>
                             <button onclick="filterProducts('construction')" data-filter="construction" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
                                 งานก่อสร้างอาคารฯ
@@ -643,13 +643,13 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                     
-                    <!-- สินค้า 1: ตลับลูกปืน (ภาพที่ 2 - ไฟล์ Bearings.png) -->
-                    <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="bearing" data-keywords="ตลับลูกปืน bearing ball roller แบริ่ง">
+                    <!-- สินค้า 1: ตลับลูกปืน (ไฟล์ Bearings.png) -->
+                    <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="bearing" data-keywords="ตลับลูกปืน bearing ball bearing roller bearing ตลับลูกปืนอุตสาหกรรม">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
                             <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
                                 <img 
                                     src="Bearings.png" 
-                                    alt="ตลับลูกปืนอุตสาหกรรม Bearings"
+                                    alt="ตลับลูกปืนอุตสาหกรรมทุกประเภท"
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
@@ -668,16 +668,16 @@
                                     ตลับลูกปืนอุตสาหกรรมทุกประเภท
                                 </h3>
                                 <p class="product-desc text-slate-600 text-sm mt-2 leading-relaxed">
-                                    จำหน่ายตลับลูกปืนเม็ดกลม (Ball Bearings), ตลับลูกปืนเม็ดโค้ง (Spherical Roller), ตลับลูกปืนตุ๊กตา และซีลกันฝุ่น รองรับรอบหมุนสูงและงานรับแรงกระแทกหนัก
+                                    จำหน่ายตลับลูกปืนเม็ดกลม ตลับลูกปืนเม็ดเรียว ตลับลูกปืนตุ๊กตา และตลับลูกปืนงานหนัก รองรับความเร็วรอบสูงและงานอุตสาหกรรมทุกประเภท
                                 </p>
                                 <div class="product-tags flex flex-wrap gap-1.5 mt-4">
-                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Deep Groove</span>
-                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Pillow Block</span>
-                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">High Speed</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Ball Bearings</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Roller Bearings</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Pillow Blocks</span>
                                 </div>
                             </div>
                             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                                <button onclick="openSpecModal('ตลับลูกปืนอุตสาหกรรมทุกประเภท', 'Bearings & Housings', 'รองรับทั้งงานเครื่องจักรกลทั่วไป งานสายพานลำเลียง และงานอุณหภูมิสูง มีให้เลือกหลายขนาดและมาตรฐานสากล (ISO / JIS) พร้อมบริการเทียบเบอร์อะไหล่')" data-spec-detail="รองรับทั้งงานเครื่องจักรกลทั่วไป งานสายพานลำเลียง และงานอุณหภูมิสูง มีให้เลือกหลายขนาดและมาตรฐานสากล (ISO / JIS) พร้อมบริการเทียบเบอร์อะไหล่" class="spec-btn text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">
+                                <button onclick="openSpecModal('ตลับลูกปืนอุตสาหกรรมทุกประเภท', 'Industrial Bearings', 'รองรับแรงกดในแนวรัศมีและแนวแกนได้ดีเยี่ยม ทนความร้อนและการสึกหรอสูง มีให้เลือกครบทุกขนาดตามมาตรฐานสากล')" data-spec-detail="รองรับแรงกดในแนวรัศมีและแนวแกนได้ดีเยี่ยม ทนความร้อนและการสึกหรอสูง มีให้เลือกครบทุกขนาดตามมาตรฐานสากล" class="spec-btn text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">
                                     <i class="fa-solid fa-circle-info mr-1 text-brand-red"></i> รายละเอียดสเปก
                                 </button>
                                 <button onclick="navigateTo('contact')" class="px-3.5 py-2 rounded-lg bg-brand-redLight hover:bg-brand-red text-brand-red hover:text-white text-xs font-semibold transition-colors">
@@ -687,16 +687,20 @@
                         </div>
                     </article>
 
-                    <!-- สินค้า 2: อุปกรณ์ลม นิวเมติก & ไฮโดรลิก (ภาพที่ 3) -->
+                    <!-- สินค้า 2: อุปกรณ์ลม นิวเมติก & ไฮโดรลิก (ไฟล์ Pneumatic.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="pneumatic" data-keywords="อุปกรณ์ลม นิวเมติก ไฮโดรลิก pneumatic hydraulic กระบอกลม วาล์ว">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
                             <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
                                 <img 
-                                    src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" 
+                                    src="Pneumatic.png" 
                                     alt="อุปกรณ์ลม นิวเมติก และไฮโดรลิก"
-                                    onerror="this.onerror=null;this.src='https://placehold.co/800x500/E2E8F0/1E293B?text=Pneumatic+%26+Hydraulic';"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
+                                <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
+                                    <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
+                                    <span class="text-xs font-medium text-slate-500">Pneumatic.png</span>
+                                </div>
                                 <span class="product-badge absolute top-2.5 left-2.5 px-3 py-1 rounded-lg bg-slate-50/95 backdrop-blur-sm border border-slate-200/70 text-xs font-semibold text-brand-red shadow-sm">
                                     นิวเมติก & ไฮโดรลิก
                                 </span>
@@ -727,16 +731,20 @@
                         </div>
                     </article>
 
-                    <!-- สินค้า 3: มอเตอร์อุตสาหกรรม (ภาพที่ 4) -->
+                    <!-- สินค้า 3: มอเตอร์อุตสาหกรรม (ไฟล์ Motors.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="motor" data-keywords="มอเตอร์ motor เกียร์มอเตอร์ ไฟฟ้า อุตสาหกรรม">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
                             <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
                                 <img 
-                                    src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80" 
+                                    src="Motors.png" 
                                     alt="มอเตอร์ไฟฟ้าอุตสาหกรรม"
-                                    onerror="this.onerror=null;this.src='https://placehold.co/800x500/E2E8F0/1E293B?text=Industrial+Motors';"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
+                                <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
+                                    <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
+                                    <span class="text-xs font-medium text-slate-500">Motors.png</span>
+                                </div>
                                 <span class="product-badge absolute top-2.5 left-2.5 px-3 py-1 rounded-lg bg-slate-50/95 backdrop-blur-sm border border-slate-200/70 text-xs font-semibold text-brand-red shadow-sm">
                                     มอเตอร์ (Motors)
                                 </span>
@@ -767,16 +775,20 @@
                         </div>
                     </article>
 
-                    <!-- สินค้า 4: เครื่องมือวัดอุตสาหกรรม -->
+                    <!-- สินค้า 4: เครื่องมือวัดอุตสาหกรรม (ไฟล์ Measuring.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="instrument" data-keywords="เครื่องมือวัด measuring gauge เกจวัดแรงดัน อุณหภูมิ">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
                             <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
                                 <img 
-                                    src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" 
+                                    src="Measuring.png" 
                                     alt="เครื่องมือวัดความละเอียดสูง"
-                                    onerror="this.onerror=null;this.src='https://placehold.co/800x500/E2E8F0/1E293B?text=Measuring+Instruments';"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
+                                <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
+                                    <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
+                                    <span class="text-xs font-medium text-slate-500">Measuring.png</span>
+                                </div>
                                 <span class="product-badge absolute top-2.5 left-2.5 px-3 py-1 rounded-lg bg-slate-50/95 backdrop-blur-sm border border-slate-200/70 text-xs font-semibold text-brand-red shadow-sm">
                                     เครื่องมือวัด
                                 </span>
@@ -807,37 +819,41 @@
                         </div>
                     </article>
 
-                    <!-- สินค้า 5: เครื่องมือแล็ป (ภาพที่ 5) -->
-                    <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="instrument" data-keywords="เครื่องมือแล็ป lab laboratory ห้องปฏิบัติการ เครื่องชั่ง เครื่องแก้ว">
+                    <!-- สินค้า 5: อุปกรณ์ไฟฟ้าอุตสาหกรรม ELECTRIC (ไฟล์ ELECTRIC.png) -->
+                    <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="instrument" data-keywords="อุปกรณ์ไฟฟ้า electric ไฟฟ้าอุตสาหกรรม เบรกเกอร์ คอนแทคเตอร์ ตู้ควบคุม สายไฟ รีเลย์">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
                             <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
                                 <img 
-                                    src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80" 
-                                    alt="เครื่องมือห้องปฏิบัติการ เครื่องมือแล็ป"
-                                    onerror="this.onerror=null;this.src='https://placehold.co/800x500/E2E8F0/1E293B?text=Laboratory+Equipment';"
+                                    src="ELECTRIC.png" 
+                                    alt="อุปกรณ์ไฟฟ้าอุตสาหกรรม ELECTRIC"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
+                                <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
+                                    <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
+                                    <span class="text-xs font-medium text-slate-500">ELECTRIC.png</span>
+                                </div>
                                 <span class="product-badge absolute top-2.5 left-2.5 px-3 py-1 rounded-lg bg-slate-50/95 backdrop-blur-sm border border-slate-200/70 text-xs font-semibold text-brand-red shadow-sm">
-                                    เครื่องมือแล็ป (Lab)
+                                    ELECTRIC
                                 </span>
                             </div>
                         </div>
                         <div class="p-6 flex-grow flex flex-col justify-between">
                             <div>
                                 <h3 class="font-display font-bold text-lg text-slate-900">
-                                    เครื่องมือวิทยาศาสตร์และอุปกรณ์ห้องแล็ป
+                                    อุปกรณ์ไฟฟ้าและระบบควบคุมในโรงงาน (ELECTRIC)
                                 </h3>
                                 <p class="product-desc text-slate-600 text-sm mt-2 leading-relaxed">
-                                    เครื่องชั่งวิเคราะห์ความละเอียดสูง เครื่องวัดค่า pH / Conductivity เครื่องกวนสาร เครื่องแก้ววิทยาศาสตร์ และอุปกรณ์ความปลอดภัยในห้องปฏิบัติการ
+                                    จำหน่ายอุปกรณ์ไฟฟ้าอุตสาหกรรมครบวงจร เบรกเกอร์ แมกเนติกคอนแทคเตอร์ รีเลย์ เพาเวอร์ซัพพลาย ตู้ควบคุมไฟฟ้า สายไฟอุตสาหกรรม และอุปกรณ์ป้องกันระบบไฟฟ้า
                                 </p>
                                 <div class="product-tags flex flex-wrap gap-1.5 mt-4">
-                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Analytical Balance</span>
-                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">pH Meter</span>
-                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Lab Glassware</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Circuit Breakers</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Control Panels</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Power Supply</span>
                                 </div>
                             </div>
                             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                                <button onclick="openSpecModal('เครื่องมือวิทยาศาสตร์และอุปกรณ์ห้องแล็ป', 'Laboratory & Testing Equipment', 'เหมาะสำหรับห้องปฏิบัติการทดสอบคุณภาพในโรงงานอุตสาหกรรม สถาบันวิจัย และห้องแล็ปควบคุมมาตรฐาน')" data-spec-detail="เหมาะสำหรับห้องปฏิบัติการทดสอบคุณภาพในโรงงานอุตสาหกรรม สถาบันวิจัย และห้องแล็ปควบคุมมาตรฐาน" class="spec-btn text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">
+                                <button onclick="openSpecModal('อุปกรณ์ไฟฟ้าและระบบควบคุมในโรงงาน (ELECTRIC)', 'Industrial Electrical Equipment', 'อุปกรณ์ไฟฟ้ามาตรฐานสากล แข็งแรง ปลอดภัย ทนทานต่อการใช้งานในโรงงานอุตสาหกรรม รองรับระบบควบคุมอัตโนมัติและระบบจ่ายกำลังไฟฟ้าครบวงจร')" data-spec-detail="อุปกรณ์ไฟฟ้ามาตรฐานสากล แข็งแรง ปลอดภัย ทนทานต่อการใช้งานในโรงงานอุตสาหกรรม รองรับระบบควบคุมอัตโนมัติและระบบจ่ายกำลังไฟฟ้าครบวงจร" class="spec-btn text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">
                                     <i class="fa-solid fa-circle-info mr-1 text-brand-red"></i> รายละเอียดสเปก
                                 </button>
                                 <button onclick="navigateTo('contact')" class="px-3.5 py-2 rounded-lg bg-brand-redLight hover:bg-brand-red text-brand-red hover:text-white text-xs font-semibold transition-colors">
@@ -847,16 +863,20 @@
                         </div>
                     </article>
 
-                    <!-- บริการ 6: การก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย -->
+                    <!-- บริการ 6: การก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย (ไฟล์ Construction.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="construction" data-keywords="ก่อสร้าง อาคาร ไม่ใช่ที่พักอาศัย โรงงาน โกดัง คลังสินค้า">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
                             <div class="relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 flex items-center justify-center overflow-hidden transition-all">
                                 <img 
-                                    src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" 
+                                    src="Construction.png" 
                                     alt="การก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย"
-                                    onerror="this.onerror=null;this.src='https://placehold.co/800x500/E2E8F0/1E293B?text=Non-Residential+Construction';"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
+                                <div class="hidden flex flex-col items-center justify-center text-slate-400 p-4 text-center">
+                                    <i class="fa-regular fa-image text-4xl text-slate-300 mb-2"></i>
+                                    <span class="text-xs font-medium text-slate-500">Construction.png</span>
+                                </div>
                                 <span class="product-badge absolute top-2.5 left-2.5 px-3 py-1 rounded-lg bg-slate-900/90 text-xs font-semibold text-white shadow-sm">
                                     หมวดธุรกิจก่อสร้างฯ
                                 </span>
@@ -933,7 +953,7 @@
                             มุ่งมั่นส่งมอบเทคโนโลยีอุตสาหกรรมและงานวิศวกรรมที่มีคุณภาพ
                         </h2>
                         <p class="text-slate-600 leading-relaxed">
-                            <strong class="text-slate-800">บริษัท พาวเวอร์ ออน อินดัสตรี จำกัด (POWER ON INDUSTRY COMPANY LIMITED)</strong> ดำเนินธุรกิจด้านการจัดหาและจัดจำหน่ายอุปกรณ์วิศวกรรมสำหรับโรงงานอุตสาหกรรมแบบครบวงจร อาทิ ตลับลูกปืน ระบบนิวเมติกและไฮโดรลิก มอเตอร์อุตสาหกรรม เครื่องมือวัดความละเอียดสูง และเครื่องมือห้องปฏิบัติการ (Lab)
+                            <strong class="text-slate-800">บริษัท พาวเวอร์ ออน อินดัสตรี จำกัด (POWER ON INDUSTRY COMPANY LIMITED)</strong> ดำเนินธุรกิจด้านการจัดหาและจัดจำหน่ายอุปกรณ์วิศวกรรมสำหรับโรงงานอุตสาหกรรมแบบครบวงจร อาทิ ตลับลูกปืน ระบบนิวเมติกและไฮโดรลิก มอเตอร์อุตสาหกรรม เครื่องมือวัดความละเอียดสูง และอุปกรณ์ไฟฟ้าอุตสาหกรรม (Electric)
                         </p>
                         <p class="text-slate-600 leading-relaxed">
                             นอกจากนี้ บริษัทยังดำเนินกิจการในหมวดธุรกิจ <strong class="text-slate-800">การก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย</strong> เพื่อรองรับการขยายตัวของภาคอุตสาหกรรม คลังสินค้า และอาคารเชิงพาณิชย์ ด้วยความใส่ใจในคุณภาพ ความปลอดภัย และการส่งมอบงานที่ตรงเวลา
