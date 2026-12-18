@@ -133,6 +133,26 @@
             display: block;
         }
 
+        /* CSS จัดการรูปภาพสินค้า (Product Cards) สัดส่วน 4:3 แสดงผลเต็มใบ ไม่ตัดขอบ ไม่บิดเบี้ยว และอยู่กึ่งกลางกรอบ */
+        .product-card-img-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 4 / 3;
+            width: 100%;
+            padding: 0.75rem;
+            overflow: hidden;
+        }
+        .product-card-img {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+        }
+
         /* เอฟเฟกต์แสงเงาตามเมาส์บน Hero */
         .hero-spotlight {
             background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(200, 30, 43, 0.06), transparent 45%);
@@ -595,10 +615,10 @@
                                 มอเตอร์อุตสาหกรรม
                             </button>
                             <button onclick="filterProducts('instrument')" data-filter="instrument" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
-                                เครื่องมือวัด & อุปกรณ์ไฟฟ้า (Electric)
+                                เครื่องมือวัด & ELECTRIC
                             </button>
                             <button onclick="filterProducts('construction')" data-filter="construction" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
-                                งานก่อสร้างอาคารฯ
+                                งานก่อสร้างฯ
                             </button>
                         </div>
 
@@ -608,8 +628,8 @@
                             <input 
                                 type="text" 
                                 id="product-search" 
-                                oninput="searchProducts()"
-                                placeholder="ค้นหาชื่อสินค้า เช่น ตลับลูกปืน..." 
+                                oninput="searchProducts(this.value)" 
+                                placeholder="ค้นหาสินค้า เช่น ตลับลูกปืน, มอเตอร์..." 
                                 class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-red focus:bg-white transition-all"
                             >
                         </div>
@@ -617,17 +637,17 @@
                 </div>
             </div>
 
-            <!-- รายการสินค้า (Cards พร้อมรูปภาพประกอบสวยๆ) -->
+            <!-- รายการสินค้าและบริการ (Grid 3 คอลัมน์ สัดส่วนรูปภาพ 4:3 พอดีทุกขนาด) -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                    
+
                     <!-- สินค้า 1: ตลับลูกปืน (ไฟล์ Bearings.png) -->
-                    <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="bearing" data-keywords="ตลับลูกปืน bearing ball bearing roller bearing ตลับลูกปืนอุตสาหกรรม">
+                    <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="bearing" data-keywords="ตลับลูกปืน bearing ball roller แบริ่ง">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
+                            <div class="product-card-img-box relative rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Bearings.png" 
-                                    alt="ตลับลูกปืนอุตสาหกรรมทุกประเภท"
+                                    alt="ตลับลูกปืนอุตสาหกรรม"
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                     class="product-card-img group-hover:scale-105 transition-transform duration-500 ease-out"
                                 >
@@ -651,11 +671,11 @@
                                 <div class="product-tags flex flex-wrap gap-1.5 mt-4">
                                     <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Ball Bearings</span>
                                     <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Roller Bearings</span>
-                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Pillow Blocks</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Pillow Block</span>
                                 </div>
                             </div>
                             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                                <button onclick="openSpecModal('ตลับลูกปืนอุตสาหกรรมทุกประเภท', 'Industrial Bearings', 'รองรับแรงกดในแนวรัศมีและแนวแกนได้ดีเยี่ยม ทนความร้อนและการสึกหรอสูง มีให้เลือกครบทุกขนาดตามมาตรฐานสากล')" data-spec-detail="รองรับแรงกดในแนวรัศมีและแนวแกนได้ดีเยี่ยม ทนความร้อนและการสึกหรอสูง มีให้เลือกครบทุกขนาดตามมาตรฐานสากล" class="spec-btn text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">
+                                <button onclick="openSpecModal('ตลับลูกปืนอุตสาหกรรมทุกประเภท', 'Industrial Bearings', 'รองรับแรงกดแนวรัศมีและแนวแกนสูง ทนทานต่อการสึกหรอ เหมาะสำหรับเครื่องจักรกลโรงงาน ระบบสายพานลำเลียง และงานซ่อมบำรุงอุตสาหกรรมทุกขนาด')" data-spec-detail="รองรับแรงกดแนวรัศมีและแนวแกนสูง ทนทานต่อการสึกหรอ เหมาะสำหรับเครื่องจักรกลโรงงาน ระบบสายพานลำเลียง และงานซ่อมบำรุงอุตสาหกรรมทุกขนาด" class="spec-btn text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">
                                     <i class="fa-solid fa-circle-info mr-1 text-brand-red"></i> รายละเอียดสเปก
                                 </button>
                                 <button onclick="navigateTo('contact')" class="px-3.5 py-2 rounded-lg bg-brand-redLight hover:bg-brand-red text-brand-red hover:text-white text-xs font-semibold transition-colors">
@@ -668,7 +688,7 @@
                     <!-- สินค้า 2: อุปกรณ์ลม นิวเมติก & ไฮโดรลิก (ไฟล์ Pneumatic.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="pneumatic" data-keywords="อุปกรณ์ลม นิวเมติก ไฮโดรลิก pneumatic hydraulic กระบอกลม วาล์ว">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
+                            <div class="product-card-img-box relative rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Pneumatic.png" 
                                     alt="อุปกรณ์ลม นิวเมติก และไฮโดรลิก"
@@ -687,19 +707,19 @@
                         <div class="p-6 flex-grow flex flex-col justify-between">
                             <div>
                                 <h3 class="font-display font-bold text-lg text-slate-900">
-                                    อุปกรณ์ระบบลม (นิวเมติก & ไฮโดรลิก)
+                                    อุปกรณ์ระบบลม นิวเมติก และไฮโดรลิก
                                 </h3>
                                 <p class="product-desc text-slate-600 text-sm mt-2 leading-relaxed">
-                                    กระบอกลมนิวเมติก โซลินอยด์วาล์ว ชุดกรองดักน้ำปรับแรงดันลม (F.R.L.) สายลม ข้อต่อสวมเร็ว รวมถึงปั๊มและวาล์วไฮโดรลิกสำหรับระบบกำลังส่ง
+                                    กระบอกลมนิวเมติก โซลินอยด์วาล์ว ชุดกรองลมดักน้ำ (F.R.L.) สายลม ข้อต่อสวมเร็ว ปั๊มไฮโดรลิก และวาล์วควบคุมแรงดันสำหรับระบบอัตโนมัติ
                                 </p>
                                 <div class="product-tags flex flex-wrap gap-1.5 mt-4">
                                     <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Air Cylinders</span>
                                     <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Solenoid Valves</span>
-                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Fittings</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs">Hydraulic Systems</span>
                                 </div>
                             </div>
                             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                                <button onclick="openSpecModal('อุปกรณ์ระบบลม (นิวเมติก & ไฮโดรลิก)', 'Pneumatic & Hydraulic Systems', 'อุปกรณ์ควบคุมระบบอัตโนมัติในโรงงาน ทนแรงดันสูง ปลอดภัย แม่นยำ พร้อมให้คำแนะนำการเลือกขนาดกระบอกสูบและวาล์วให้เหมาะกับหน้างาน')" data-spec-detail="อุปกรณ์ควบคุมระบบอัตโนมัติในโรงงาน ทนแรงดันสูง ปลอดภัย แม่นยำ พร้อมให้คำแนะนำการเลือกขนาดกระบอกสูบและวาล์วให้เหมาะกับหน้างาน" class="spec-btn text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">
+                                <button onclick="openSpecModal('อุปกรณ์ระบบลม นิวเมติก และไฮโดรลิก', 'Pneumatic & Hydraulic Equipment', 'ควบคุมการทำงานของเครื่องจักรอัตโนมัติได้อย่างแม่นยำ ทนแรงดันสูง ปลอดภัย และมีอะไหล่รองรับครบทุกจุดเชื่อมต่อ')" data-spec-detail="ควบคุมการทำงานของเครื่องจักรอัตโนมัติได้อย่างแม่นยำ ทนแรงดันสูง ปลอดภัย และมีอะไหล่รองรับครบทุกจุดเชื่อมต่อ" class="spec-btn text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">
                                     <i class="fa-solid fa-circle-info mr-1 text-brand-red"></i> รายละเอียดสเปก
                                 </button>
                                 <button onclick="navigateTo('contact')" class="px-3.5 py-2 rounded-lg bg-brand-redLight hover:bg-brand-red text-brand-red hover:text-white text-xs font-semibold transition-colors">
@@ -712,7 +732,7 @@
                     <!-- สินค้า 3: มอเตอร์อุตสาหกรรม (ไฟล์ Motors.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="motor" data-keywords="มอเตอร์ motor เกียร์มอเตอร์ ไฟฟ้า อุตสาหกรรม">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
+                            <div class="product-card-img-box relative rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Motors.png" 
                                     alt="มอเตอร์ไฟฟ้าอุตสาหกรรม"
@@ -756,7 +776,7 @@
                     <!-- สินค้า 4: เครื่องมือวัดอุตสาหกรรม (ไฟล์ Measuring.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="instrument" data-keywords="เครื่องมือวัด measuring gauge เกจวัดแรงดัน อุณหภูมิ">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
+                            <div class="product-card-img-box relative rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Measuring.png" 
                                     alt="เครื่องมือวัดความละเอียดสูง"
@@ -800,7 +820,7 @@
                     <!-- สินค้า 5: อุปกรณ์ไฟฟ้าอุตสาหกรรม ELECTRIC (ไฟล์ ELECTRIC.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="instrument" data-keywords="อุปกรณ์ไฟฟ้า electric ไฟฟ้าอุตสาหกรรม เบรกเกอร์ คอนแทคเตอร์ ตู้ควบคุม สายไฟ รีเลย์">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
+                            <div class="product-card-img-box relative rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="ELECTRIC.png" 
                                     alt="อุปกรณ์ไฟฟ้าอุตสาหกรรม ELECTRIC"
@@ -844,7 +864,7 @@
                     <!-- บริการ 6: การก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย (ไฟล์ Construction.png) -->
                     <article class="product-card hover-card group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" data-category="construction" data-keywords="ก่อสร้าง อาคาร ไม่ใช่ที่พักอาศัย โรงงาน โกดัง คลังสินค้า">
                         <div onclick="openProductImageModal(this)" class="p-3.5 pb-0 cursor-pointer">
-                            <div class="product-card-img-box relative w-full h-52 sm:h-56 rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
+                            <div class="product-card-img-box relative rounded-xl bg-white border border-slate-200/80 shadow-sm group-hover:border-brand-red/40 transition-all">
                                 <img 
                                     src="Construction.png" 
                                     alt="การก่อสร้างอาคารที่ไม่ใช่ที่พักอาศัย"
@@ -1303,12 +1323,12 @@
             </button>
 
             <div class="space-y-5">
-                <!-- กรอบแสดงรูปภาพสินค้าขนาดใหญ่ -->
-                <div class="w-full h-64 sm:h-80 md:h-96 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden p-4">
+                <!-- กรอบแสดงรูปภาพสินค้าขนาดใหญ่ สัดส่วน 4:3 พอดีกับรูปภาพทุกขนาด -->
+                <div class="w-full aspect-[4/3] max-h-[420px] rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center p-4 overflow-hidden mx-auto">
                     <img 
                         id="prod-modal-img" 
                         alt="รูปภาพสินค้าขนาดใหญ่" 
-                        class="w-full h-full object-contain opacity-0 scale-95 transition-all duration-500 ease-out hover:scale-[1.03]"
+                        class="w-full h-full object-contain opacity-0 scale-95 transition-all duration-500 ease-out"
                     >
                     <div id="prod-modal-fallback" class="hidden flex flex-col items-center justify-center text-slate-400">
                         <i class="fa-regular fa-image text-5xl text-slate-300 mb-2"></i>
@@ -1352,30 +1372,27 @@
     </div>
 
 
-    <!-- ==================== TOAST NOTIFICATION (แจ้งเตือนเมื่อคัดลอกข้อมูล) ==================== -->
-    <div id="toast-notification" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700">
-        <i class="fa-solid fa-circle-check text-green-400"></i>
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
         <span id="toast-message">คัดลอกข้อมูลเรียบร้อยแล้ว</span>
     </div>
 
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
     <script>
-        // 1. ระบบเปลี่ยนหน้า (Multi-View Navigation) แยกหน้าแรกออกจากหน้าอื่นๆ อย่างชัดเจน
+        // 1. ระบบสลับหน้าเมนูหลัก (Multi-View Navigation)
         function navigateTo(pageId) {
-            // ซ่อนทุกหน้า
             const views = document.querySelectorAll('.page-view');
             views.forEach(view => view.classList.remove('active'));
 
-            // แสดงหน้าที่เลือก
-            const targetView = document.getElementById('view-' + pageId);
+            const targetView = document.getElementById(`view-${pageId}`);
             if (targetView) {
                 targetView.classList.add('active');
             }
 
-            // อัปเดตสถานะ Active บนเมนู Desktop
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => {
+            // อัปเดตสถานะเมนู Desktop
+            document.querySelectorAll('.nav-link').forEach(link => {
                 if (link.getAttribute('data-nav') === pageId) {
                     link.classList.add('active');
                 } else {
@@ -1383,9 +1400,8 @@
                 }
             });
 
-            // อัปเดตสถานะ Active บนเมนู Mobile
-            const mobileLinks = document.querySelectorAll('[data-nav-mobile]');
-            mobileLinks.forEach(link => {
+            // อัปเดตสถานะเมนู Mobile
+            document.querySelectorAll('[data-nav-mobile]').forEach(link => {
                 if (link.getAttribute('data-nav-mobile') === pageId) {
                     link.classList.add('bg-brand-redLight', 'text-brand-red');
                     link.classList.remove('text-slate-700');
@@ -1395,20 +1411,37 @@
                 }
             });
 
-            // ปิดเมนูมือถือหากเปิดอยู่
+            // ปิดเมนูมือถืออัตโนมัติ
             const mobileMenu = document.getElementById('mobile-menu');
             const mobileIcon = document.getElementById('mobile-menu-icon');
-            if (!mobileMenu.classList.contains('hidden')) {
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
                 mobileMenu.classList.add('hidden');
-                mobileIcon.classList.remove('fa-xmark');
-                mobileIcon.classList.add('fa-bars');
+                if (mobileIcon) {
+                    mobileIcon.classList.remove('fa-xmark');
+                    mobileIcon.classList.add('fa-bars');
+                }
             }
 
-            // เลื่อนขึ้นด้านบนสุดอย่างนุ่มนวล
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // เปิดหน้าสินค้าพร้อมเลือกหมวดหมู่ที่คลิกมาจากหน้าแรก
+        // 2. เปิด/ปิดเมนูมือถือ
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileIcon = document.getElementById('mobile-menu-icon');
+            if (!mobileMenu || !mobileIcon) return;
+
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileIcon.classList.remove('fa-xmark');
+                mobileIcon.classList.add('fa-bars');
+            } else {
+                mobileIcon.classList.remove('fa-bars');
+                mobileIcon.classList.add('fa-xmark');
+            }
+        }
+
+        // 3. ข้ามจากหน้าแรกไปยังหมวดสินค้าที่เลือก
         function openCategoryInProducts(group) {
             navigateTo('products');
             if (group === 'bearing-motor') {
@@ -1422,57 +1455,44 @@
             }
         }
 
-        // 2. เปิด/ปิด เมนูมือถือ
-        function toggleMobileMenu() {
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileIcon = document.getElementById('mobile-menu-icon');
-            mobileMenu.classList.toggle('hidden');
-            if (mobileMenu.classList.contains('hidden')) {
-                mobileIcon.classList.remove('fa-xmark');
-                mobileIcon.classList.add('fa-bars');
-            } else {
-                mobileIcon.classList.remove('fa-bars');
-                mobileIcon.classList.add('fa-xmark');
-            }
-        }
-
-        // 3. ระบบกรองและค้นหาสินค้าในหน้า สินค้า/บริการของเรา
-        let currentCategory = 'all';
+        // 4. ระบบกรองหมวดหมู่และค้นหาสินค้า
+        let currentCategoryFilter = 'all';
+        let currentSearchQuery = '';
 
         function filterProducts(category) {
-            currentCategory = category;
-            
-            // เปลี่ยนสีปุ่มตัวกรอง
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            filterBtns.forEach(btn => {
+            currentCategoryFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
                 if (btn.getAttribute('data-filter') === category) {
-                    btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
                     btn.classList.add('bg-brand-red', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
                 } else {
                     btn.classList.remove('bg-brand-red', 'text-white', 'shadow-sm');
-                    btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
                 }
             });
-
             applyProductFilterAndSearch();
         }
 
-        function searchProducts() {
+        function searchProducts(query) {
+            currentSearchQuery = query.trim().toLowerCase();
             applyProductFilterAndSearch();
         }
 
         function applyProductFilterAndSearch() {
-            const searchInput = document.getElementById('product-search');
-            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
             const cards = document.querySelectorAll('.product-card');
-            const noMsg = document.getElementById('no-products-msg');
             let visibleCount = 0;
 
             cards.forEach(card => {
-                const cardCat = card.getAttribute('data-category');
-                const keywords = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
-                const matchesCategory = (currentCategory === 'all' || cardCat === currentCategory);
-                const matchesSearch = (!query || keywords.includes(query));
+                const category = card.getAttribute('data-category');
+                const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+                const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
+                const desc = (card.querySelector('.product-desc')?.textContent || '').toLowerCase();
+
+                const matchesCategory = currentCategoryFilter === 'all' || category === currentCategoryFilter;
+                const matchesSearch = !currentSearchQuery ||
+                    keywords.includes(currentSearchQuery) ||
+                    title.includes(currentSearchQuery) ||
+                    desc.includes(currentSearchQuery);
 
                 if (matchesCategory && matchesSearch) {
                     card.style.display = '';
@@ -1482,6 +1502,7 @@
                 }
             });
 
+            const noMsg = document.getElementById('no-products-msg');
             if (noMsg) {
                 if (visibleCount === 0) {
                     noMsg.classList.remove('hidden');
@@ -1494,10 +1515,11 @@
         function resetProductFilters() {
             const searchInput = document.getElementById('product-search');
             if (searchInput) searchInput.value = '';
+            currentSearchQuery = '';
             filterProducts('all');
         }
 
-        // 4. เปิด/ปิด Modal รายละเอียดสเปกสินค้า
+        // 5. เปิด/ปิด Modal รายละเอียดสเปกสินค้า
         function openSpecModal(title, badge, desc) {
             const modal = document.getElementById('spec-modal');
             const titleEl = document.getElementById('spec-modal-title');
@@ -1522,64 +1544,57 @@
             }
         }
 
-        // เปิด/ปิด Modal ดูโลโก้ตัวแทนจำหน่ายแบบเต็ม (เคลื่อนไหวซูมเข้าแบบสมูท ไม่กระตุก)
-        function openLogoModal(imgSrc, brandName, companyTh = '', companyEn = '', desc = '') {
+        // 6. เปิด/ปิด Modal ตัวแทนจำหน่าย (ซูมสมูทไม่กระตุก)
+        function openLogoModal(imgSrc, brandName, companyTh, companyEn, desc) {
             const modal = document.getElementById('logo-modal');
-            const frameEl = document.getElementById('logo-modal-frame');
-            const imgEl = document.getElementById('logo-modal-img');
-            const fallbackEl = document.getElementById('logo-modal-fallback');
+            const img = document.getElementById('logo-modal-img');
+            const fallback = document.getElementById('logo-modal-fallback');
+            const filenameEl = document.getElementById('logo-modal-filename');
             const titleEl = document.getElementById('logo-modal-title');
             const companyThEl = document.getElementById('logo-modal-company-th');
             const companyEnEl = document.getElementById('logo-modal-company-en');
             const descEl = document.getElementById('logo-modal-desc');
-            const filenameEl = document.getElementById('logo-modal-filename');
 
-            if (frameEl) {
-                frameEl.classList.remove('w-full', 'h-56', 'sm:h-64', 'bg-slate-50');
-            }
-            if (titleEl) titleEl.textContent = brandName;
+            if (titleEl) titleEl.textContent = brandName || '';
             if (companyThEl) {
-                companyThEl.textContent = companyTh;
-                companyThEl.style.display = companyTh ? 'block' : 'none';
+                companyThEl.textContent = companyTh || '';
+                companyThEl.style.display = companyTh ? '' : 'none';
             }
             if (companyEnEl) {
-                companyEnEl.textContent = companyEn;
-                companyEnEl.style.display = companyEn ? 'block' : 'none';
+                companyEnEl.textContent = companyEn || '';
+                companyEnEl.style.display = companyEn ? '' : 'none';
             }
-            if (descEl) {
-                descEl.textContent = desc;
-                if (descEl.parentElement) {
-                    descEl.parentElement.style.display = desc ? 'block' : 'none';
-                }
-            }
-            if (filenameEl) filenameEl.textContent = imgSrc;
-            if (fallbackEl) fallbackEl.classList.add('hidden');
+            if (descEl) descEl.textContent = desc || '';
+            if (filenameEl) filenameEl.textContent = imgSrc || '';
 
-            if (imgEl) {
-                // รีเซ็ตภาพเดิมและตั้งค่าเริ่มต้นก่อนโหลด เพื่อป้องกันภาพเก่ากะพริบหรือกระตุก
-                imgEl.onload = null;
-                imgEl.onerror = null;
-                imgEl.removeAttribute('src');
-                imgEl.style.display = 'block';
-                imgEl.classList.remove('opacity-100', 'scale-100');
-                imgEl.classList.add('opacity-0', 'scale-95');
+            if (img && fallback) {
+                img.onload = null;
+                img.onerror = null;
+                img.classList.add('opacity-0', 'scale-95');
+                img.classList.remove('opacity-100', 'scale-100');
+                img.style.display = 'none';
+                fallback.classList.add('hidden');
 
-                imgEl.onload = function() {
+                img.onload = function() {
+                    fallback.classList.add('hidden');
+                    img.style.display = 'block';
                     requestAnimationFrame(() => {
                         requestAnimationFrame(() => {
-                            imgEl.classList.remove('opacity-0', 'scale-95');
-                            imgEl.classList.add('opacity-100', 'scale-100');
+                            img.classList.remove('opacity-0', 'scale-95');
+                            img.classList.add('opacity-100', 'scale-100');
                         });
                     });
                 };
 
-                imgEl.onerror = function() {
-                    imgEl.style.display = 'none';
-                    if (fallbackEl) fallbackEl.classList.remove('hidden');
-                    if (frameEl) frameEl.classList.add('w-full', 'h-56', 'sm:h-64', 'bg-slate-50');
+                img.onerror = function() {
+                    img.style.display = 'none';
+                    fallback.classList.remove('hidden');
                 };
 
-                imgEl.src = imgSrc;
+                img.src = imgSrc;
+                if (img.complete && img.naturalWidth > 0) {
+                    img.onload();
+                }
             }
 
             if (modal) {
@@ -1590,11 +1605,13 @@
 
         function closeLogoModal() {
             const modal = document.getElementById('logo-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
 
-        // เปิด/ปิด Modal ดูรูปภาพสินค้าขนาดใหญ่พร้อมคำบรรยายทั้งหมดของรายการนั้น
+        // 7. เปิด/ปิด Modal ดูรูปภาพสินค้าขนาดใหญ่พร้อมคำบรรยายทั้งหมดของรายการนั้น
         function openProductImageModal(imageContainerEl) {
             const card = imageContainerEl ? imageContainerEl.closest('.product-card') : null;
             if (!card) return;
@@ -1618,12 +1635,13 @@
             const modalTags = document.getElementById('prod-modal-tags');
 
             const imgSrc = cardImg ? cardImg.getAttribute('src') : '';
-            const imgAlt = cardImg ? cardImg.getAttribute('alt') : '';
+            const imgAlt = titleEl ? titleEl.textContent.trim() : 'รูปภาพสินค้า';
             const specDetail = specBtn ? specBtn.getAttribute('data-spec-detail') : '';
 
             if (modalBadge) modalBadge.textContent = badgeEl ? badgeEl.textContent.trim() : '';
-            if (modalTitle) modalTitle.textContent = titleEl ? titleEl.textContent.trim() : '';
+            if (modalTitle) modalTitle.textContent = imgAlt;
             if (modalDesc) modalDesc.textContent = descEl ? descEl.textContent.trim() : '';
+            if (modalFilename) modalFilename.textContent = imgSrc;
 
             if (modalSpec && modalSpecBox) {
                 if (specDetail) {
@@ -1644,18 +1662,18 @@
                 });
             }
 
-            if (modalFilename) modalFilename.textContent = imgSrc;
-            if (modalFallback) modalFallback.classList.add('hidden');
-            if (modalImg) {
+            if (modalImg && modalFallback) {
                 modalImg.onload = null;
                 modalImg.onerror = null;
-                modalImg.removeAttribute('src');
-                modalImg.style.display = 'block';
-                modalImg.alt = imgAlt;
-                modalImg.classList.remove('opacity-100', 'scale-100');
                 modalImg.classList.add('opacity-0', 'scale-95');
+                modalImg.classList.remove('opacity-100', 'scale-100');
+                modalImg.style.display = 'none';
+                modalFallback.classList.add('hidden');
+                modalImg.alt = imgAlt;
 
                 modalImg.onload = function() {
+                    modalFallback.classList.add('hidden');
+                    modalImg.style.display = 'block';
                     requestAnimationFrame(() => {
                         requestAnimationFrame(() => {
                             modalImg.classList.remove('opacity-0', 'scale-95');
@@ -1666,10 +1684,13 @@
 
                 modalImg.onerror = function() {
                     modalImg.style.display = 'none';
-                    if (modalFallback) modalFallback.classList.remove('hidden');
+                    modalFallback.classList.remove('hidden');
                 };
 
                 modalImg.src = imgSrc;
+                if (modalImg.complete && modalImg.naturalWidth > 0) {
+                    modalImg.onload();
+                }
             }
 
             if (modal) {
@@ -1696,7 +1717,7 @@
             if (e.target === prodImgModal) closeProductImageModal();
         });
 
-        // 5. ระบบคัดลอกข้อความ (ใช้ execCommand เพื่อรองรับทุกเบราว์เซอร์และ iFrame)
+        // 8. ระบบคัดลอกข้อความ (ใช้ execCommand เพื่อรองรับทุกเบราว์เซอร์และ iFrame)
         let toastTimeout;
         function copyText(text, message) {
             const tempInput = document.createElement('textarea');
@@ -1715,6 +1736,7 @@
         function showToast(message) {
             const toast = document.getElementById('toast-notification');
             const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
             toastMsg.textContent = message;
             toast.classList.remove('hidden');
             toast.classList.add('flex');
@@ -1726,7 +1748,7 @@
             }, 2800);
         }
 
-        // 6. ลูกเล่น Spotlight ตามเมาส์บน Hero Section
+        // 9. ลูกเล่น Spotlight ตามเมาส์บน Hero Section
         const heroArea = document.getElementById('hero-area');
         if (heroArea) {
             heroArea.addEventListener('mousemove', (e) => {
